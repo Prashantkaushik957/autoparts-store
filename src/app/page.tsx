@@ -1,10 +1,8 @@
 import Link from 'next/link';
-import Navbar from '@/components/Navbar';
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-white font-sans text-[#333333]">
-      <Navbar />
       
       {/* Hero Section - Matching szap.kz warmly lit high-contrast visual */}
       <div className="relative isolate overflow-hidden">

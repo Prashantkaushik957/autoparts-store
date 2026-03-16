@@ -3,7 +3,6 @@
 import { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import Navbar from '@/components/Navbar';
 import Sidebar from '@/components/Sidebar';
 import ProductCard from '@/components/ProductCard';
 import Pagination from '@/components/Pagination';
@@ -106,7 +105,6 @@ function ProductsContent() {
 export default function ProductsPage() {
   return (
     <div className="min-h-screen bg-white">
-      <Navbar />
       <Suspense fallback={<div className="p-10 text-center uppercase font-bold text-gray-400">Загрузка...</div>}>
          <ProductsContent />
       </Suspense>

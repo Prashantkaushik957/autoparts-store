@@ -23,6 +23,7 @@ model Product {
   updatedAt   DateTime @updatedAt
 
   fitments    Fitment[]
+  orderItems  CheckoutOrderItem[]
 }
 
 model Vehicle {
@@ -49,4 +50,52 @@ model Fitment {
   vehicle   Vehicle  @relation(fields: [vehicleId], references: [id], onDelete: Cascade)
 
   @@unique([productId, vehicleId])
+}
+
+model CheckoutOrder {
+  id              String      @id @default(uuid())
+  total           Float
+  status          String      @default("PENDING") // PENDING, PAID, SHIPPED, COMPLETED, CANCELLED
+  customerName    String
+  customerEmail   String
+  customerPhone   String
+  deliveryAddress String
+  paymentMethod   String?     // KASPI, CARD, CASH
+  paymentIntentId String?     // ID from payment gateway
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+  
+  items           CheckoutOrderItem[]
+
+  @@map("checkout_orders")
+}
+
+model CheckoutOrderItem {
+  id        String   @id @default(uuid())
+  orderId   String
+  productId String
+  quantity  Int
+  price     Float    // Price at the time of order
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  order     CheckoutOrder @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product   Product       @relation(fields: [productId], references: [id])
+
+  @@map("checkout_order_items")
+}
+
+model WholesaleRequest {
+  id            String   @id @default(uuid())
+  companyName   String
+  bin           String   // Business Identification Number
+  contactPerson String
+  email         String
+  phone         String
+  documentUrl   String?  // Storage URL for business docs
+  status        String   @default("PENDING") // PENDING, APPROVED, REJECTED
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@map("wholesale_requests")
 }

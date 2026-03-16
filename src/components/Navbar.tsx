@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import CartDrawer from './CartDrawer';
 
 export default function Navbar() {
   return (
@@ -51,9 +52,11 @@ export default function Navbar() {
         <div className="flex items-center gap-6">
           <div className="hidden md:flex gap-8 text-xs font-black uppercase tracking-wider text-gray-900">
             <Link href="/" className="hover:text-[#A12020] transition-colors">ГЛАВНАЯ</Link>
-            <Link href="/products" className="text-[#A12020]">КАТАЛОГ</Link>
-            <Link href="/contact" className="hover:text-[#A12020] transition-colors">КОНТАКТЫ</Link>
+            <Link href="/products" className="hover:text-[#A12020] transition-colors">КАТАЛОГ</Link>
+            <Link href="/wholesale" className="hover:text-[#A12020] transition-colors">ОПТОВИКАМ</Link>
+            <Link href="/contacts" className="hover:text-[#A12020] transition-colors">КОНТАКТЫ</Link>
           </div>
+          <CartDrawer />
         </div>
       </div>
     </header>

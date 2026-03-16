@@ -1,11 +1,13 @@
 'use client';
 
 import { useState, useEffect, use } from 'react';
-import Navbar from '@/components/Navbar';
 import Link from 'next/link';
+import { useCartStore } from '@/store/useCartStore';
+import { ShoppingCart } from 'lucide-react';
 
 export default function ProductDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = use(params);
+  const { addItem } = useCartStore();
   const [product, setProduct] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
@@ -30,7 +32,6 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
 
   return (
     <div className="min-h-screen bg-white font-sans text-[#333333]">
-      <Navbar />
       
       <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Breadcrumb Bar */}
@@ -85,7 +86,17 @@ export default function ProductDetailPage({ params }: { params: Promise<{ id: st
             </div>
 
             <div className="flex flex-col sm:flex-row gap-4">
-               <button className="flex-1 bg-[#A12020] py-5 text-white font-black uppercase tracking-widest hover:bg-black transition-all shadow-lg text-sm">
+               <button 
+                onClick={() => addItem({
+                  id: product.id,
+                  name: product.name,
+                  price: product.price,
+                  images: product.imageUrls,
+                  sku: product.sku
+                })}
+                className="flex-1 bg-[#A12020] py-5 text-white font-black uppercase tracking-widest hover:bg-black transition-all shadow-lg text-sm flex items-center justify-center gap-2"
+               >
+                 <ShoppingCart size={18} />
                  В КОРЗИНУ
                </button>
                <a 

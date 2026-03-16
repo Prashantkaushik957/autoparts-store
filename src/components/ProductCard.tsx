@@ -1,4 +1,8 @@
+'use client';
+
 import Link from 'next/link';
+import { useCartStore } from '@/store/useCartStore';
+import { ShoppingCart } from 'lucide-react';
 
 interface ProductCardProps {
   product: {
@@ -12,6 +16,7 @@ interface ProductCardProps {
 }
 
 export default function ProductCard({ product }: ProductCardProps) {
+  const { addItem } = useCartStore();
   const imageUrl = product.imageUrls[0] || '/placeholder-part.jpg';
   
   return (
@@ -35,12 +40,28 @@ export default function ProductCard({ product }: ProductCardProps) {
           </span>
         </div>
 
-        <Link 
-          href={`/products/${product.id}`}
-          className="w-full bg-[#A12020] py-3 text-white text-xs font-bold uppercase tracking-widest hover:bg-black transition-colors text-center"
-        >
-          подробнее
-        </Link>
+        <div className="flex flex-col w-full gap-2">
+          <button
+            onClick={() => addItem({
+              id: product.id,
+              name: product.name,
+              price: product.price,
+              images: product.imageUrls,
+              sku: product.sku
+            })}
+            className="w-full bg-[#333333] py-3 text-white text-xs font-bold uppercase tracking-widest hover:bg-black transition-colors flex items-center justify-center gap-2"
+          >
+            <ShoppingCart size={14} />
+            В КОРЗИНУ
+          </button>
+          
+          <Link 
+            href={`/products/${product.id}`}
+            className="w-full bg-[#A12020] py-3 text-white text-xs font-bold uppercase tracking-widest hover:bg-[#801818] transition-colors text-center"
+          >
+            подробнее
+          </Link>
+        </div>
       </div>
     </div>
   );
