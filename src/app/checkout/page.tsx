@@ -45,7 +45,8 @@ export default function CheckoutPage() {
     setLoading(true);
 
     try {
-      const res = await fetch('/api/checkout', {
+      // 1. Create the order in our database
+      const orderRes = await fetch('/api/checkout', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -59,17 +60,30 @@ export default function CheckoutPage() {
         }),
       });
 
-      if (res.ok) {
-        const data = await res.json();
-        alert('Заказ успешно оформлен!');
+      if (!orderRes.ok) throw new Error('Failed to create order');
+      const { orderId } = await orderRes.json();
+
+      // 2. Initiate payment based on method
+      const paymentPath = formData.paymentMethod === 'KASPI' ? '/api/payments/kaspi' : '/api/payments/freedom';
+      
+      const paymentRes = await fetch(paymentPath, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId, amount: getTotalPrice() }),
+      });
+
+      if (paymentRes.ok) {
+        const { paymentUrl } = await paymentRes.json();
         clearCart();
-        router.push('/');
+        // Redirect to payment gateway (mocked)
+        window.location.href = paymentUrl;
       } else {
-        alert('Ошибка при оформлении заказа');
+        alert('Заказ создан, но не удалось инициировать оплату. Свяжитесь с менеджером.');
+        router.push('/');
       }
     } catch (error) {
       console.error(error);
-      alert('Произошла ошибка');
+      alert('Произошла ошибка при оформлении заказа');
     } finally {
       setLoading(false);
     }
