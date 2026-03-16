@@ -1,5 +1,6 @@
 {
   "name": "autoparts-store",
+  "description": "szap.kz clone for auto parts store",
   "version": "0.1.0",
   "private": true,
   "type": "module",
